@@ -1,0 +1,364 @@
+{
+ "buyers": [
+  {
+   "persona": "clinic owner 0",
+   "would_buy": "yes",
+   "objection": "need to see results",
+   "too_cheap": 800.0,
+   "cheap": 1600.0,
+   "expensive": 4000,
+   "too_expensive": 6000
+  },
+  {
+   "persona": "clinic owner 1",
+   "would_buy": "yes",
+   "objection": "",
+   "too_cheap": 1200.0,
+   "cheap": 2400.0,
+   "expensive": 6000,
+   "too_expensive": 9000
+  },
+  {
+   "persona": "clinic owner 2",
+   "would_buy": "no",
+   "objection": "need to see results",
+   "too_cheap": 600.0,
+   "cheap": 1200.0,
+   "expensive": 3000,
+   "too_expensive": 4500
+  },
+  {
+   "persona": "clinic owner 3",
+   "would_buy": "yes",
+   "objection": "",
+   "too_cheap": 800.0,
+   "cheap": 1600.0,
+   "expensive": 4000,
+   "too_expensive": 6000
+  },
+  {
+   "persona": "clinic owner 4",
+   "would_buy": "no",
+   "objection": "already have a developer",
+   "too_cheap": 1200.0,
+   "cheap": 2400.0,
+   "expensive": 6000,
+   "too_expensive": 9000
+  },
+  {
+   "persona": "clinic owner 5",
+   "would_buy": "yes",
+   "objection": "",
+   "too_cheap": 800.0,
+   "cheap": 1600.0,
+   "expensive": 4000,
+   "too_expensive": 6000
+  },
+  {
+   "persona": "clinic owner 6",
+   "would_buy": "yes",
+   "objection": "price",
+   "too_cheap": 1200.0,
+   "cheap": 2400.0,
+   "expensive": 6000,
+   "too_expensive": 9000
+  },
+  {
+   "persona": "clinic owner 7",
+   "would_buy": "yes",
+   "objection": "need to see results",
+   "too_cheap": 800.0,
+   "cheap": 1600.0,
+   "expensive": 4000,
+   "too_expensive": 6000
+  },
+  {
+   "persona": "clinic owner 8",
+   "would_buy": "maybe",
+   "objection": "",
+   "too_cheap": 600.0,
+   "cheap": 1200.0,
+   "expensive": 3000,
+   "too_expensive": 4500
+  },
+  {
+   "persona": "clinic owner 9",
+   "would_buy": "no",
+   "objection": "",
+   "too_cheap": 1200.0,
+   "cheap": 2400.0,
+   "expensive": 6000,
+   "too_expensive": 9000
+  },
+  {
+   "persona": "clinic owner 10",
+   "would_buy": "yes",
+   "objection": "need to see results",
+   "too_cheap": 1200.0,
+   "cheap": 2400.0,
+   "expensive": 6000,
+   "too_expensive": 9000
+  },
+  {
+   "persona": "clinic owner 11",
+   "would_buy": "yes",
+   "objection": "already have a developer",
+   "too_cheap": 600.0,
+   "cheap": 1200.0,
+   "expensive": 3000,
+   "too_expensive": 4500
+  },
+  {
+   "persona": "clinic owner 12",
+   "would_buy": "yes",
+   "objection": "need to see results",
+   "too_cheap": 1200.0,
+   "cheap": 2400.0,
+   "expensive": 6000,
+   "too_expensive": 9000
+  },
+  {
+   "persona": "clinic owner 13",
+   "would_buy": "maybe",
+   "objection": "",
+   "too_cheap": 1200.0,
+   "cheap": 2400.0,
+   "expensive": 6000,
+   "too_expensive": 9000
+  },
+  {
+   "persona": "clinic owner 14",
+   "would_buy": "maybe",
+   "objection": "",
+   "too_cheap": 1200.0,
+   "cheap": 2400.0,
+   "expensive": 6000,
+   "too_expensive": 9000
+  },
+  {
+   "persona": "clinic owner 15",
+   "would_buy": "yes",
+   "objection": "need to see results",
+   "too_cheap": 1200.0,
+   "cheap": 2400.0,
+   "expensive": 6000,
+   "too_expensive": 9000
+  },
+  {
+   "persona": "clinic owner 16",
+   "would_buy": "maybe",
+   "objection": "",
+   "too_cheap": 600.0,
+   "cheap": 1200.0,
+   "expensive": 3000,
+   "too_expensive": 4500
+  },
+  {
+   "persona": "clinic owner 17",
+   "would_buy": "maybe",
+   "objection": "",
+   "too_cheap": 800.0,
+   "cheap": 1600.0,
+   "expensive": 4000,
+   "too_expensive": 6000
+  },
+  {
+   "persona": "clinic owner 18",
+   "would_buy": "yes",
+   "objection": "",
+   "too_cheap": 600.0,
+   "cheap": 1200.0,
+   "expensive": 3000,
+   "too_expensive": 4500
+  },
+  {
+   "persona": "clinic owner 19",
+   "would_buy": "maybe",
+   "objection": "price",
+   "too_cheap": 1000.0,
+   "cheap": 2000.0,
+   "expensive": 5000,
+   "too_expensive": 7500
+  },
+  {
+   "persona": "clinic owner 20",
+   "would_buy": "no",
+   "objection": "",
+   "too_cheap": 600.0,
+   "cheap": 1200.0,
+   "expensive": 3000,
+   "too_expensive": 4500
+  },
+  {
+   "persona": "clinic owner 21",
+   "would_buy": "maybe",
+   "objection": "price",
+   "too_cheap": 600.0,
+   "cheap": 1200.0,
+   "expensive": 3000,
+   "too_expensive": 4500
+  },
+  {
+   "persona": "clinic owner 22",
+   "would_buy": "yes",
+   "objection": "price",
+   "too_cheap": 1200.0,
+   "cheap": 2400.0,
+   "expensive": 6000,
+   "too_expensive": 9000
+  },
+  {
+   "persona": "clinic owner 23",
+   "would_buy": "no",
+   "objection": "",
+   "too_cheap": 1000.0,
+   "cheap": 2000.0,
+   "expensive": 5000,
+   "too_expensive": 7500
+  },
+  {
+   "persona": "clinic owner 24",
+   "would_buy": "yes",
+   "objection": "",
+   "too_cheap": 600.0,
+   "cheap": 1200.0,
+   "expensive": 3000,
+   "too_expensive": 4500
+  },
+  {
+   "persona": "clinic owner 25",
+   "would_buy": "no",
+   "objection": "",
+   "too_cheap": 600.0,
+   "cheap": 1200.0,
+   "expensive": 3000,
+   "too_expensive": 4500
+  },
+  {
+   "persona": "clinic owner 26",
+   "would_buy": "maybe",
+   "objection": "",
+   "too_cheap": 1000.0,
+   "cheap": 2000.0,
+   "expensive": 5000,
+   "too_expensive": 7500
+  },
+  {
+   "persona": "clinic owner 27",
+   "would_buy": "yes",
+   "objection": "need to see results",
+   "too_cheap": 800.0,
+   "cheap": 1600.0,
+   "expensive": 4000,
+   "too_expensive": 6000
+  },
+  {
+   "persona": "clinic owner 28",
+   "would_buy": "yes",
+   "objection": "price",
+   "too_cheap": 600.0,
+   "cheap": 1200.0,
+   "expensive": 3000,
+   "too_expensive": 4500
+  },
+  {
+   "persona": "clinic owner 29",
+   "would_buy": "yes",
+   "objection": "",
+   "too_cheap": 600.0,
+   "cheap": 1200.0,
+   "expensive": 3000,
+   "too_expensive": 4500
+  },
+  {
+   "persona": "clinic owner 30",
+   "would_buy": "maybe",
+   "objection": "already have a developer",
+   "too_cheap": 1000.0,
+   "cheap": 2000.0,
+   "expensive": 5000,
+   "too_expensive": 7500
+  },
+  {
+   "persona": "clinic owner 31",
+   "would_buy": "maybe",
+   "objection": "need to see results",
+   "too_cheap": 600.0,
+   "cheap": 1200.0,
+   "expensive": 3000,
+   "too_expensive": 4500
+  },
+  {
+   "persona": "clinic owner 32",
+   "would_buy": "yes",
+   "objection": "",
+   "too_cheap": 1000.0,
+   "cheap": 2000.0,
+   "expensive": 5000,
+   "too_expensive": 7500
+  },
+  {
+   "persona": "clinic owner 33",
+   "would_buy": "no",
+   "objection": "",
+   "too_cheap": 1200.0,
+   "cheap": 2400.0,
+   "expensive": 6000,
+   "too_expensive": 9000
+  },
+  {
+   "persona": "clinic owner 34",
+   "would_buy": "yes",
+   "objection": "",
+   "too_cheap": 1200.0,
+   "cheap": 2400.0,
+   "expensive": 6000,
+   "too_expensive": 9000
+  },
+  {
+   "persona": "clinic owner 35",
+   "would_buy": "no",
+   "objection": "already have a developer",
+   "too_cheap": 1000.0,
+   "cheap": 2000.0,
+   "expensive": 5000,
+   "too_expensive": 7500
+  },
+  {
+   "persona": "clinic owner 36",
+   "would_buy": "no",
+   "objection": "need to see results",
+   "too_cheap": 1000.0,
+   "cheap": 2000.0,
+   "expensive": 5000,
+   "too_expensive": 7500
+  },
+  {
+   "persona": "clinic owner 37",
+   "would_buy": "maybe",
+   "objection": "price",
+   "too_cheap": 1000.0,
+   "cheap": 2000.0,
+   "expensive": 5000,
+   "too_expensive": 7500
+  },
+  {
+   "persona": "clinic owner 38",
+   "would_buy": "maybe",
+   "objection": "price",
+   "too_cheap": 1200.0,
+   "cheap": 2400.0,
+   "expensive": 6000,
+   "too_expensive": 9000
+  },
+  {
+   "persona": "clinic owner 39",
+   "would_buy": "yes",
+   "objection": "price",
+   "too_cheap": 1200.0,
+   "cheap": 2400.0,
+   "expensive": 6000,
+   "too_expensive": 9000
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "business-crew-validate",
+  "description": "Eleven Claude skills plus the shared biz toolkit that test a business idea before you spend money: problems buyers already pay for, competitor map, an honest review panel, simulated buyers, pricing from current spend, unit economics and cash, an offer that passes honesty checks, brand, operations, a dated launch with a real-money test, a clickable demo and a compiled business plan.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Business Crew",
+    "url": "https://github.com/Dhawansumit"
+  },
+  "homepage": "https://github.com/Dhawansumit/business-crew-validate",
+  "repository": "https://github.com/Dhawansumit/business-crew-validate",
+  "license": "MIT",
+  "keywords": [
+    "business",
+    "startup",
+    "sales",
+    "small-business",
+    "claude",
+    "claude-skills"
+  ]
+}

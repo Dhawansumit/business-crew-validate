@@ -1,0 +1,1 @@
+{"title":"Booking rescue","problem":"Watch missed mobile bookings get recovered","button":"Recover bookings","metric":"recovered (sample)","metric_prefix":"\u20b9","metric_from":"value","steps":["missed","found","messaged","booked"],"records":[{"patient":"A. Rao","value":2000},{"patient":"S. Iyer","value":3500},{"patient":"K. Shah","value":1800}]}
