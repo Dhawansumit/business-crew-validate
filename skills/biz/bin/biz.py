@@ -7,10 +7,16 @@
   range      acceptable price range from buyers' four price answers
   panel      summarise a simulated buyer panel (intent, objections, price range)
   market     rank problems by what buyers already spend on them
-  board      the sales board: add, move, note, show, list deals
+  board      the sales board (or --board investors): add, move, note, show, list
   due        who to follow up with today, who replied, who to stop
-  forecast   what is likely to close this month
+  forecast   what is likely to close (or be committed) this month
   ics        follow-up dates -> calendar file
+  size       market size: TAM, SAM and SOM, every input sourced
+  model      36-month financial model: runway, break-even, unit economics, use of funds
+  deck       Markdown slides -> one HTML pitch deck, with slide checks
+  terms      SAFE, convertible note and priced-round maths; term sheet scan
+  dataroom   data room folders, checklist and index
+  update     investor-update numbers: growth and runway
   dates      any dated plan (launch milestones) -> calendar file
   check      lint an email, a cold email or an offer before it goes out
   doc        Markdown -> branded HTML + PDF (proposals, contracts, plans, case studies)
@@ -22,12 +28,13 @@ Run any command with -h for its options.
 """
 
 import argparse
+import json
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from bizlib import board, checks, docs, money, profile  # noqa: E402
+from bizlib import board, checks, docs, fund, money, profile  # noqa: E402
 
 VERSION = "1.0.0"
 
@@ -86,23 +93,69 @@ def build():
     for flag in ("--name", "--company", "--email", "--role", "--value", "--source", "--next-date", "--next-step",
                  "--close-date", "--note"):
         s.add_argument(flag)
-    s.add_argument("--stage", dest="stage_opt", choices=board.STAGES, help="starting stage for add (default lead)")
+    s.add_argument("--stage", dest="stage_opt", choices=board.ALL_STAGES, help="stage for add or list")
+    s.add_argument("--board", dest="board_name", choices=list(board.BOARDS), default="sales",
+                   help="sales (default) or investors")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=board.cmd_board)
 
     s = sub.add_parser("due", help="today's follow-ups")
+    s.add_argument("--board", dest="board_name", choices=list(board.BOARDS), default="sales")
     s.add_argument("--on", help="pretend today is YYYY-MM-DD")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=board.cmd_due)
 
     s = sub.add_parser("forecast", help="this month's likely close")
+    s.add_argument("--board", dest="board_name", choices=list(board.BOARDS), default="sales")
     s.add_argument("--month", help="YYYY-MM, default this month")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=board.cmd_forecast)
 
     s = sub.add_parser("ics", help="follow-ups -> calendar file")
+    s.add_argument("--board", dest="board_name", choices=list(board.BOARDS), default="sales")
     s.add_argument("-o", "--output")
     s.set_defaults(fn=board.cmd_ics)
+
+    s = sub.add_parser("size", help="market size: TAM, SAM, SOM with sources")
+    s.add_argument("file", nargs="?", default="-")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=fund.cmd_size)
+
+    s = sub.add_parser("model", help="36-month financial model, runway, unit economics, use of funds")
+    s.add_argument("file", nargs="?", default="-")
+    s.add_argument("--scenarios", action="store_true")
+    s.add_argument("--csv")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=fund.cmd_model)
+
+    s = sub.add_parser("deck", help="Markdown slides -> one HTML pitch deck, with slide checks")
+    s.add_argument("file", nargs="?", default="-")
+    s.add_argument("--out")
+    s.add_argument("--facts", help="folder of files the numbers must come from (default: the plan folder)")
+    s.add_argument("--no-trace", action="store_true")
+    s.set_defaults(fn=fund.cmd_deck)
+
+    s = sub.add_parser("terms", help="SAFE / note / priced-round maths, term sheet scan")
+    s.add_argument("kind", choices=["safe", "note", "round", "scan"])
+    s.add_argument("file", nargs="?", default="-", help="for scan: the term sheet text")
+    for flag in ("--investment", "--cap", "--discount", "--round-pre", "--round-investment", "--interest", "--months",
+                 "--pre", "--pool", "--shares", "--holders"):
+        s.add_argument(flag)
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=fund.cmd_terms)
+
+    s = sub.add_parser("dataroom", help="data room folders and checklist")
+    s.add_argument("action", nargs="?", default="check", choices=["init", "check"])
+    s.add_argument("--dir")
+    s.add_argument("--stale-days", default="90")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=fund.cmd_dataroom)
+
+    s = sub.add_parser("update", help="investor-update numbers: growth and runway")
+    s.add_argument("file", nargs="?", default="-")
+    s.add_argument("--short", action="store_true", help="version for prospects: no cash or runway")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=fund.cmd_update)
 
     s = sub.add_parser("dates", help="dated plan -> calendar file")
     s.add_argument("file", nargs="?", default="-")
@@ -145,10 +198,15 @@ def main(argv=None):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     args = build().parse_args(argv)
+    board.use(getattr(args, "board_name", None) or "sales")
     try:
         return args.fn(args) or 0
     except FileNotFoundError as exc:
         print(f"File not found: {exc.filename}")
+        return 1
+    except json.JSONDecodeError as exc:
+        print(f"That file is not valid JSON (line {exc.lineno}, column {exc.colno}): {exc.msg}.")
+        print('Tip: amounts with letters need quotes, for example "45k" or "2cr".')
         return 1
 
 

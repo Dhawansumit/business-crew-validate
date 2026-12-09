@@ -92,7 +92,7 @@ MARKET MAPPED
 top problem   chasing late invoices, about 14,400 a year per buyer (estimate, working shown)
 reachable     400 buyers, about 5,760,000 a year in current spend
 competitors   4 mapped, gap: nobody handles the follow-up calls
-next          biz-review to stress-test it, or biz-pricing to price against that spend
+next          biz-panel to stress-test it, or biz-pricing to price against that spend
 ```
 
 Ask: **"Go after this problem, or look at the runner-up?"** Log it:

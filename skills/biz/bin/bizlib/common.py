@@ -45,7 +45,11 @@ def num(value, default=None):
     s = str(value).strip().lower().replace(",", "").replace("_", "")
     s = re.sub(r"^[^\d\-.]+", "", s)
     mult = 1
-    if s.endswith("k"):
+    if s.endswith("crore") or s.endswith("cr"):
+        mult, s = 10000000, s[:-5] if s.endswith("crore") else s[:-2]
+    elif s.endswith("lakh") or s.endswith("l"):
+        mult, s = 100000, s[:-4] if s.endswith("lakh") else s[:-1]
+    elif s.endswith("k"):
         mult, s = 1000, s[:-1]
     elif s.endswith("m"):
         mult, s = 1000000, s[:-1]

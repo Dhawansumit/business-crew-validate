@@ -77,19 +77,23 @@ their calendar.
 
 | They want to | Skill |
 |---|---|
-| know if an idea is worth it | `biz-market`, `biz-review`, `biz-buyers` (or `biz-start` for the whole path) |
+| know if an idea is worth it | `biz-market`, `biz-panel` (or `biz-start` for the whole path) |
 | set a price | `biz-pricing` |
 | know the money works | `biz-numbers` |
 | write an offer people say yes to | `biz-offer` |
 | name and brand it | `biz-brand` |
-| plan operations or a launch | `biz-ops`, `biz-launch` |
+| get ready to open and launch | `biz-launch` |
 | show the idea before it exists | `biz-demo` |
 | a business plan | `biz-plan` |
-| find customers | `biz-leads`, `biz-research`, `biz-pitch` |
-| keep deals moving | `biz-board`, `biz-followup`, `biz-objections` |
-| close | `biz-proposal`, `biz-contract`, `biz-forecast` |
-| revive quiet deals or get proof | `biz-winback`, `biz-casestudy` |
+| find customers | `biz-leads`, `biz-pitch` (also briefs you before a call) |
+| keep deals moving | `biz-board` (with the forecast), `biz-followup` (with win-backs), `biz-objections` |
+| close | `biz-proposal`, `biz-contract` |
+| get proof from happy customers | `biz-casestudy` |
 | a weekly sales review | `biz-week` |
+| decide whether to raise money | `biz-raise` |
+| investor numbers and a deck | `biz-model`, `biz-deck` |
+| find and reach investors | `biz-investors`, `biz-intro`, `biz-pitchprep` |
+| close a round, keep investors updated | `biz-close`, `biz-updates` |
 
 Only suggest skills that are installed (the folders beside `biz/`).
 

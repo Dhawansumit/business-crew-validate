@@ -19,7 +19,8 @@ CHROME_PATHS = ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
                 "C:/Program Files/Google/Chrome/Application/chrome.exe",
                 "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe"]
 PLAN_ORDER = ["summary", "review", "market", "competitors", "buyers", "pricing", "offer", "numbers", "brand",
-              "marketing", "ops", "launch"]
+              "marketing", "ops", "launch", "market-size", "model", "team", "ask"]
+INVESTOR_SECTIONS = {"market-size", "model", "team", "ask"}
 
 
 def chrome():
@@ -161,12 +162,14 @@ def cmd_plan(args):
     order = [k for k in PLAN_ORDER if k in files] + sorted(k for k in files if k not in PLAN_ORDER)
     name = pv("business_name") or "Business plan"
     parts = [f"# {name}: business plan", ""]
-    optional = {"marketing"}
+    optional = {"marketing"} | INVESTOR_SECTIONS
     missing = [k for k in PLAN_ORDER if k not in files and k not in optional]
     if getattr(args, "list", False):
         print("PLAN SECTIONS")
         print("  written: " + (", ".join(order) if order else "none"))
         print("  missing: " + (", ".join(missing) if missing else "none") + "   (marketing is optional)")
+        inv = [k for k in sorted(INVESTOR_SECTIONS) if k not in files]
+        print("  for investors, also: " + (", ".join(inv) if inv else "all there"))
         return 0
     for k in order:
         with open(files[k], encoding="utf-8") as fh:

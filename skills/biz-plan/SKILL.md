@@ -7,7 +7,8 @@ description: >-
   (no new facts), then builds the plan as Markdown, HTML and PDF. Ends with the
   remaining gaps and the next three actions. Good for prompts like "business
   plan", "compile my plan", "pull everything into one document", "plan for the bank",
-  "investor document", "executive summary", or "compile the plan".
+  "investor document", "executive summary", or "compile the plan". Has an
+  investor version that adds market size, the model, the team and the ask.
 ---
 
 # biz-plan
@@ -28,24 +29,40 @@ facts.
 
 ## 2. See what exists
 
+First ask who will read it: the user themselves, a bank or partner, or
+investors. Investors get the investor version (extra rows below).
+
 ```bash
-python3 ../biz/bin/biz.py profile home
+python3 ../biz/bin/biz.py plan --list
 ```
 
-List the `.md` files in the `plan` folder inside that path. Show a table:
+This lists the sections written and missing without compiling. Show a table:
 
 | Section | Status | Skill that writes it |
 |---|---|---|
-| review | written / missing | `biz-review` |
+| review | written / missing | `biz-panel` |
 | market, competitors | ... | `biz-market` |
-| buyers | ... | `biz-buyers` |
+| buyers | ... | `biz-panel` |
 | pricing | ... | `biz-pricing` |
 | offer | ... | `biz-offer` |
 | numbers | ... | `biz-numbers` |
 | brand | ... | `biz-brand` |
 | marketing | ... | none in this pack; write it from what the user tells you, or leave it as a gap |
-| ops | ... | `biz-ops` |
+| ops | ... | `biz-launch` |
 | launch | ... | `biz-launch` |
+
+Investor version only, four more rows:
+
+| Section | Status | Skill that writes it |
+|---|---|---|
+| market-size | ... | `biz-model` (TAM, SAM, SOM with sources) |
+| model | ... | `biz-model` (36 months, runway, unit economics) |
+| team | ... | write it with the user: who does what, why them, the gaps they will hire for |
+| ask | ... | `biz-raise` (amount, instrument, use of funds, the milestones it buys) |
+
+If `biz-model` or `biz-raise` is not installed (they live in Business Crew
+Fund), write those sections only from numbers the user gives, or mark them as
+gaps.
 
 ## 3. Fill the gaps, or name them
 
@@ -91,6 +108,8 @@ Skim the compiled plan once as its reader. Flag:
   numbers, for example), and fix them at the source section, then recompile
 - claims resting only on estimates or simulations
 - a section the audience will look for that is missing
+- investor version: a spending plan whose total differs from the amount raised, unit
+  economics missing, or numbers that differ from the model or the deck
 
 ## 7. Hand over
 

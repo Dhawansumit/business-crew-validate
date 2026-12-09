@@ -21,6 +21,35 @@ CHANCE = {"lead": 0.05, "contacted": 0.1, "replied": 0.2, "call": 0.35, "proposa
 CADENCE = [3, 7, 14]
 MAX_FOLLOWUPS = 3
 MAX_DAYS = 30
+FIRST, START, WON, LOST, PAUSED = "contacted", "lead", "won", "lost", "paused"
+ENGAGED = ["replied", "call", "proposal", "contract"]
+COMMIT_STAGE = "contract"
+NAME = "sales"
+
+# The investor pipeline: same machinery, its own stages and a gentler follow-up rhythm.
+BOARDS = {
+    "sales": dict(FILE="board.json", STAGES=STAGES, OPEN=OPEN, CHANCE=CHANCE, CADENCE=CADENCE,
+                  MAX_FOLLOWUPS=MAX_FOLLOWUPS, MAX_DAYS=MAX_DAYS, FIRST="contacted", START="lead", WON="won",
+                  LOST="lost", PAUSED="paused", ENGAGED=ENGAGED, COMMIT_STAGE="contract"),
+    "investors": dict(
+        FILE="investors.json",
+        STAGES=["researching", "intro-asked", "contacted", "replied", "call", "diligence", "term-sheet", "committed",
+                "passed", "paused"],
+        OPEN=["researching", "intro-asked", "contacted", "replied", "call", "diligence", "term-sheet"],
+        CHANCE={"researching": 0.02, "intro-asked": 0.05, "contacted": 0.05, "replied": 0.15, "call": 0.25,
+                "diligence": 0.4, "term-sheet": 0.7, "committed": 1.0, "passed": 0.0, "paused": 0.0},
+        CADENCE=[5, 12], MAX_FOLLOWUPS=2, MAX_DAYS=30, FIRST="contacted", START="researching", WON="committed",
+        LOST="passed", PAUSED="paused", ENGAGED=["intro-asked", "replied", "call", "diligence", "term-sheet"],
+        COMMIT_STAGE="term-sheet"),
+}
+ALL_STAGES = sorted(set(BOARDS["sales"]["STAGES"]) | set(BOARDS["investors"]["STAGES"]))
+
+
+def use(name):
+    """Point every command at one board (sales or investors)."""
+    global NAME
+    NAME = name or "sales"
+    globals().update(BOARDS[NAME])
 
 
 def path():
@@ -75,9 +104,14 @@ def followup_state(deal, on=None):
     """Return (status, next_date, reason)."""
     on = on or today()
     stage = deal["stage"]
-    if stage in ("won", "lost", "paused"):
+    if stage == PAUSED and deal.get("next_date"):
+        nxt = deal["next_date"]
+        if dt.date.fromisoformat(nxt) <= on:
+            return "due", nxt, f"check back in: {deal.get('next_step') or 'they asked to hear from you about now'}"
+        return "scheduled", nxt, "paused until then"
+    if stage in (WON, LOST, PAUSED):
         return "stopped", None, f"deal is {stage}"
-    if stage in ("replied", "call", "proposal", "contract"):
+    if stage in ENGAGED:
         nxt = deal.get("next_date")
         if nxt and dt.date.fromisoformat(nxt) <= on:
             return "due", nxt, f"your move: {deal.get('next_step') or 'next step'}"
@@ -105,13 +139,16 @@ def cmd_board(args):
         if not (args.name or args.company):
             print("Give at least --name or --company.")
             return 1
-        stage = getattr(args, "stage_opt", None) or args.stage or "lead"
+        stage = getattr(args, "stage_opt", None) or args.stage or START
+        if stage not in STAGES:
+            print("Stage must be one of: " + ", ".join(STAGES))
+            return 1
         d = {"id": make_id(args.name, args.company, {x["id"] for x in board["deals"]}), "name": args.name or "",
              "company": args.company or "", "email": args.email or "", "role": args.role or "",
              "value": common.num(args.value, 0) or 0, "stage": stage, "source": args.source or "",
              "created": today().isoformat(), "followups": 0, "next_date": args.next_date or "",
              "next_step": args.next_step or "", "close_date": args.close_date or ""}
-        if stage == "contacted":
+        if stage == FIRST:
             d["contacted_on"] = today().isoformat()
         event(d, "added", args.note or "")
         board["deals"].append(d)
@@ -130,7 +167,7 @@ def cmd_board(args):
                 return 1
             old = d["stage"]
             d["stage"] = args.stage
-            if args.stage == "contacted" and (not d.get("contacted_on") or old in ("lost", "paused")):
+            if args.stage == FIRST and (not d.get("contacted_on") or old in (LOST, PAUSED)):
                 # a fresh start (or a reopened deal) restarts the follow-up clock
                 d["contacted_on"] = today().isoformat()
                 d["followups"] = 0
@@ -182,16 +219,20 @@ def cmd_board(args):
         common.emit_json(deals)
         return 0
     if not deals:
-        print("The board is empty. Add a deal: biz.py board add --company \"Acme\" --name \"Jo\" --value 2000")
+        if NAME == "investors":
+            print("The investor board is empty. Add one: biz.py board add --board investors --company \"Fund\" --name \"Partner\" --value 2500000")
+        else:
+            print("The board is empty. Add a deal: biz.py board add --company \"Acme\" --name \"Jo\" --value 2000")
         return 0
     sym = common.currency_symbol()
-    print("BOARD")
+    print("INVESTOR BOARD  (value = cheque size)" if NAME == "investors" else "BOARD")
     for stage in STAGES:
         group = [d for d in deals if d["stage"] == stage]
         if not group:
             continue
         total = sum(d["value"] for d in group)
-        print(f"  {stage.upper():<10} {len(group):>2} deal(s)  {common.money(total, sym)}")
+        unit = "investor(s)" if NAME == "investors" else "deal(s)"
+        print(f"  {stage.upper():<10} {len(group):>2} {unit}  {common.money(total, sym)}")
         for d in group:
             st = followup_state(d)
             flag = "  <- due" if st[0] == "due" else ("  <- reply waiting" if st[0] == "waiting-on-you" else "")
@@ -231,17 +272,17 @@ def cmd_forecast(args):
     sym = common.currency_symbol()
     rows = []
     for d in board["deals"]:
-        if d["stage"] not in OPEN and d["stage"] != "won":
+        if d["stage"] not in OPEN and d["stage"] != WON:
             continue
         close = d.get("close_date") or ""
-        if d["stage"] != "won" and close and not close.startswith(month):
+        if d["stage"] != WON and close and not close.startswith(month):
             continue
-        if d["stage"] == "won" and not any(h["kind"] == "moved" and h["date"].startswith(month) and "won" in h["note"]
-                                           for h in d.get("history", [])):
+        if d["stage"] == WON and not any(h["kind"] == "moved" and h["date"].startswith(month) and WON in h["note"]
+                                         for h in d.get("history", [])):
             continue
         rows.append(d)
-    won = sum(d["value"] for d in rows if d["stage"] == "won")
-    commit = won + sum(d["value"] for d in rows if d["stage"] == "contract")
+    won = sum(d["value"] for d in rows if d["stage"] == WON)
+    commit = won + sum(d["value"] for d in rows if d["stage"] == COMMIT_STAGE)
     likely = won + sum(d["value"] * CHANCE[d["stage"]] for d in rows if d["stage"] in OPEN)
     best = won + sum(d["value"] for d in rows if d["stage"] in OPEN)
     res = {"month": month, "won": won, "commit": commit, "likely": round(likely, 2), "best": best,
@@ -249,9 +290,10 @@ def cmd_forecast(args):
     if args.json:
         common.emit_json(res)
         return 0
-    print(f"FORECAST  {month}")
-    print(f"  already won  {common.money(won, sym)}")
-    print(f"  commit       {common.money(commit, sym)}   (won + contracts out)")
+    inv = NAME == "investors"
+    print(f"{'RAISE FORECAST' if inv else 'FORECAST'}  {month}")
+    print(f"  {'committed   ' if inv else 'already won '} {common.money(won, sym)}")
+    print(f"  commit       {common.money(commit, sym)}   ({'committed + term sheets' if inv else 'won + contracts out'})")
     print(f"  likely       {common.money(likely, sym)}   (each open deal weighted by its stage)")
     print(f"  best case    {common.money(best, sym)}   (every open deal closes)")
     print("\n  Chance by stage: " + ", ".join(f"{s} {int(CHANCE[s] * 100)}%" for s in OPEN))
@@ -277,7 +319,8 @@ def cmd_ics(args):
                       f"DESCRIPTION:{_esc(st[2])}", "END:VEVENT"]
             n += 1
     lines.append("END:VCALENDAR")
-    out = args.output or os.path.join(common.ensure_home(), "followups.ics")
+    out = args.output or os.path.join(common.ensure_home(),
+                                      "investor-followups.ics" if NAME == "investors" else "followups.ics")
     with open(out, "w", encoding="utf-8", newline="") as fh:
         fh.write("\r\n".join(lines) + "\r\n")
     print(f"CALENDAR  {n} follow-up(s) -> {out}")

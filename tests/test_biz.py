@@ -169,6 +169,124 @@ class DocTests(unittest.TestCase):
         self.assertIn("missing:", out)
         self.assertFalse(os.path.exists(os.path.join(home, "business-plan.md")))
 
+    def test_fund_size_and_model(self):
+        home = tempfile.mkdtemp()
+        f = os.path.join(home, "s.json")
+        good = {"tam": {"buyers": {"value": 1000, "source": "https://example.org/registry"},
+                        "spend_per_year": {"value": 100, "source": "assumption: 10 interviews, median spend"}},
+                "sam": {"buyers": {"value": 200, "source": "https://example.org/registry-city"},
+                        "spend_per_year": {"value": 100, "source": "assumption: 10 interviews, median spend"}},
+                "som": {"share": {"value": 5, "source": "assumption: two sales people for three years"}, "years": 3}}
+        with open(f, "w", encoding="utf-8") as fh:
+            json.dump(good, fh)
+        code, out = run("size", f, "--json", home=home)
+        r = json.loads(out)
+        self.assertEqual((r["tam"], r["sam"], r["som"], code), (100000, 20000, 1000, 0))
+        good["tam"]["buyers"]["source"] = "google"
+        good["sam"]["buyers"]["value"] = 5000
+        with open(f, "w", encoding="utf-8") as fh:
+            json.dump(good, fh)
+        code, out = run("size", f, home=home)
+        self.assertEqual(code, 1)
+        self.assertIn("too vague", out)
+        self.assertIn("bigger than TAM", out)
+        m = os.path.join(home, "m.json")
+        with open(m, "w", encoding="utf-8") as fh:
+            json.dump({"revenue_per_customer_month": 1000, "gross_margin_pct": 80, "cac": 2000, "churn_pct_month": 2,
+                       "new_customers_month1": 10, "new_customer_growth_pct": 5, "starting_cash": "10l",
+                       "other_fixed_month": 50000, "raise": "1cr", "raise_month": 1,
+                       "use_of_funds": {"team": "60l", "growth": "30l"}}, fh)
+        code, out = run("model", m, "--json", home=home)
+        r = json.loads(out)
+        self.assertEqual(len(r["months"]), 36)
+        self.assertEqual(r["raise"], 10000000)
+        self.assertTrue(any("use of funds" in p for p in r["problems"]))
+        self.assertAlmostEqual(r["ltv"], 40000)
+
+    def test_fund_terms(self):
+        home = tempfile.mkdtemp()
+        code, out = run("terms", "safe", "--investment", "100000", "--cap", "2000000", "--discount", "20",
+                        "--round-pre", "8000000", "--round-investment", "2000000", "--json", home=home)
+        r = json.loads(out)
+        self.assertAlmostEqual(r["by_cap"], 0.05)
+        self.assertAlmostEqual(r["owns_after_round"], 0.04)
+        code, out = run("terms", "round", "--pre", "8000000", "--investment", "2000000", "--pool", "10",
+                        "--shares", "1000000", "--json", home=home)
+        r = json.loads(out)
+        shares = {n: s for n, _, s in r["table"]}
+        self.assertAlmostEqual(shares["new investors"], 0.2)
+        self.assertAlmostEqual(shares["new option pool"], 0.1)
+        bad = os.path.join(home, "ts.txt")
+        with open(bad, "w", encoding="utf-8") as fh:
+            fh.write("2x participating liquidation preference. Full ratchet. No-shop 60 days. Expires in 24 hours.")
+        code, out = run("terms", "scan", bad, "--json", home=home)
+        names = {h["clause"] for h in json.loads(out)}
+        self.assertTrue({"liquidation preference above 1x", "participating preferred", "full-ratchet anti-dilution",
+                         "long no-shop", "exploding offer"} <= names)
+        ok = os.path.join(home, "ok.txt")
+        with open(ok, "w", encoding="utf-8") as fh:
+            fh.write("1x non-participating liquidation preference. Broad-based weighted average. No-shop 30 days.")
+        self.assertEqual(run("terms", "scan", ok, home=home)[0], 0)
+
+    def test_fund_deck_dataroom_update_investors(self):
+        home = tempfile.mkdtemp()
+        os.makedirs(os.path.join(home, "plan"))
+        with open(os.path.join(home, "plan", "model.md"), "w", encoding="utf-8") as fh:
+            fh.write("Revenue 120,000 in year one. Use of funds 60% team, 40% growth.\n")
+        deck = os.path.join(home, "deck.md")
+        with open(deck, "w", encoding="utf-8") as fh:
+            fh.write("# Co\n---\n## Money\nRevenue 120,000\n---\n## Use of funds\nTeam 60%, growth 50%\n")
+        code, out = run("deck", deck, "--out", os.path.join(home, "d.html"), home=home)
+        self.assertEqual(code, 1)
+        self.assertIn("add up to 110%", out)
+        self.assertNotIn("'120,000'", out)
+        run("dataroom", "init", home=home)
+        open(os.path.join(home, "dataroom", "07-legal", "api-key.txt"), "w").close()
+        code, out = run("dataroom", "check", home=home)
+        self.assertEqual(code, 1)
+        self.assertIn("api-key.txt", out)
+        mt = os.path.join(home, "mt.json")
+        with open(mt, "w", encoding="utf-8") as fh:
+            json.dump({"months": [{"month": "2026-10", "cash": 100000, "net": -10000, "metrics": {"users": 100}},
+                                  {"month": "2026-11", "cash": 90000, "net": -10000, "metrics": {"users": 150}}]}, fh)
+        r = json.loads(run("update", mt, "--json", home=home)[1])
+        self.assertAlmostEqual(r["metrics"]["users"]["growth_pct"], 50)
+        self.assertAlmostEqual(r["runway_months"], 9)
+        self.assertNotIn("90,000", run("update", mt, "--short", home=home)[1])
+        run("board", "add", "--board", "investors", "--company", "Fund One", "--stage", "contacted", home=home)
+        self.assertIn("fund-one", run("board", "--board", "investors", home=home)[1])
+        self.assertNotIn("fund-one", run("board", home=home)[1])
+        self.assertIn("follow-up 1 of 2", run("due", "--board", "investors", "--on", "2099-01-01", home=home)[1] +
+                      run("board", "show", "fund-one", "--board", "investors", home=home)[1])
+
+    def test_fund_fixes(self):
+        home = tempfile.mkdtemp()
+        bad = os.path.join(home, "bad.json")
+        with open(bad, "w", encoding="utf-8") as fh:
+            fh.write('{"raise": 45k}')
+        code, out = run("model", bad, home=home)
+        self.assertEqual(code, 1)
+        self.assertIn("not valid JSON", out)
+        ts = os.path.join(home, "ts.txt")
+        with open(ts, "w", encoding="utf-8") as fh:
+            fh.write("No-shop: the company will not solicit or encourage any other offers for a period of 60 days.")
+        self.assertIn("long no-shop", run("terms", "scan", ts, home=home)[1])
+        run("dataroom", "init", home=home)
+        for f in ("06-team/founder-bios.pdf", "09-customers/customer-emails.csv"):
+            open(os.path.join(home, "dataroom", f), "w").close()
+        r = json.loads(run("dataroom", "check", "--json", home=home)[1])
+        got = {i["item"]: i["file"] for i in r["items"]}
+        self.assertIsNone(got["founder agreement and vesting"])
+        self.assertIsNone(got["customer summary (no personal data)"])
+        mt = os.path.join(home, "mt.json")
+        with open(mt, "w", encoding="utf-8") as fh:
+            json.dump({"months": [{"month": "2026-10", "cash": 100000, "metrics": {"users": 10}},
+                                  {"month": "2026-11", "cash": 90000, "metrics": {"users": 12}}]}, fh)
+        self.assertAlmostEqual(json.loads(run("update", mt, "--json", home=home)[1])["runway_months"], 9)
+        run("board", "add", "--board", "investors", "--company", "Later Fund", "--stage", "paused",
+            "--next-date", "2026-01-01", home=home)
+        self.assertIn("later-fund", run("due", "--board", "investors", home=home)[1])
+
     def test_profile_roundtrip(self):
         home = tempfile.mkdtemp()
         self.assertEqual(run("profile", home=home)[0], 2)

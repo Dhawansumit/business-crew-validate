@@ -12,19 +12,15 @@
 </defs>
 <rect x="18.0" y="22" width="297.5" height="6" rx="3" fill="url(#cg)"/>
 <text class="g" x="18.0" y="62" fill="#4f46e5">FIND</text>
-<text x="315.5" y="62" font-size="12" fill="var(--muted)" text-anchor="end">3</text>
+<text x="315.5" y="62" font-size="12" fill="var(--muted)" text-anchor="end">2</text>
 <rect class="card" x="18.0" y="80" width="297.5" height="70" rx="14"/>
 <rect class="shine" style="animation-delay:0.0s" x="18.0" y="80" width="4" height="70" rx="2" fill="url(#cg)"/>
 <text class="n" x="36.0" y="110">/biz-market</text>
 <text class="d" x="36.0" y="132">what people pay for</text>
 <rect class="card" x="18.0" y="164" width="297.5" height="70" rx="14"/>
 <rect class="shine" style="animation-delay:0.6s" x="18.0" y="164" width="4" height="70" rx="2" fill="url(#cg)"/>
-<text class="n" x="36.0" y="194">/biz-review</text>
-<text class="d" x="36.0" y="216">honest review panel</text>
-<rect class="card" x="18.0" y="248" width="297.5" height="70" rx="14"/>
-<rect class="shine" style="animation-delay:1.2s" x="18.0" y="248" width="4" height="70" rx="2" fill="url(#cg)"/>
-<text class="n" x="36.0" y="278">/biz-buyers</text>
-<text class="d" x="36.0" y="300">simulated buyers</text>
+<text class="n" x="36.0" y="194">/biz-panel</text>
+<text class="d" x="36.0" y="216">sceptics + simulated buyers</text>
 <rect x="333.5" y="22" width="297.5" height="6" rx="3" fill="url(#cg)"/>
 <text class="g" x="333.5" y="62" fill="#4f46e5">SHAPE</text>
 <text x="631.0" y="62" font-size="12" fill="var(--muted)" text-anchor="end">3</text>
@@ -42,26 +38,22 @@
 <text class="d" x="351.5" y="300">an offer that passes</text>
 <rect x="649.0" y="22" width="297.5" height="6" rx="3" fill="url(#cg)"/>
 <text class="g" x="649.0" y="62" fill="#4f46e5">BUILD</text>
-<text x="946.5" y="62" font-size="12" fill="var(--muted)" text-anchor="end">3</text>
+<text x="946.5" y="62" font-size="12" fill="var(--muted)" text-anchor="end">2</text>
 <rect class="card" x="649.0" y="80" width="297.5" height="70" rx="14"/>
 <rect class="shine" style="animation-delay:2.6s" x="649.0" y="80" width="4" height="70" rx="2" fill="url(#cg)"/>
 <text class="n" x="667.0" y="110">/biz-brand</text>
 <text class="d" x="667.0" y="132">name + checks</text>
 <rect class="card" x="649.0" y="164" width="297.5" height="70" rx="14"/>
 <rect class="shine" style="animation-delay:3.2s" x="649.0" y="164" width="4" height="70" rx="2" fill="url(#cg)"/>
-<text class="n" x="667.0" y="194">/biz-ops</text>
-<text class="d" x="667.0" y="216">how it runs</text>
-<rect class="card" x="649.0" y="248" width="297.5" height="70" rx="14"/>
-<rect class="shine" style="animation-delay:3.8s" x="649.0" y="248" width="4" height="70" rx="2" fill="url(#cg)"/>
-<text class="n" x="667.0" y="278">/biz-demo</text>
-<text class="d" x="667.0" y="300">clickable demo</text>
+<text class="n" x="667.0" y="194">/biz-demo</text>
+<text class="d" x="667.0" y="216">clickable demo</text>
 <rect x="964.5" y="22" width="297.5" height="6" rx="3" fill="url(#cg)"/>
 <text class="g" x="964.5" y="62" fill="#4f46e5">LAUNCH</text>
 <text x="1262.0" y="62" font-size="12" fill="var(--muted)" text-anchor="end">2</text>
 <rect class="card" x="964.5" y="80" width="297.5" height="70" rx="14"/>
 <rect class="shine" style="animation-delay:3.9s" x="964.5" y="80" width="4" height="70" rx="2" fill="url(#cg)"/>
 <text class="n" x="982.5" y="110">/biz-launch</text>
-<text class="d" x="982.5" y="132">real-money test first</text>
+<text class="d" x="982.5" y="132">day one + real-money test</text>
 <rect class="card" x="964.5" y="164" width="297.5" height="70" rx="14"/>
 <rect class="shine" style="animation-delay:4.5s" x="964.5" y="164" width="4" height="70" rx="2" fill="url(#cg)"/>
 <text class="n" x="982.5" y="194">/biz-plan</text>

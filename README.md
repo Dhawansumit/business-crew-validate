@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/tests-Windows%20%7C%20Mac%20%7C%20Linux-22c55e" alt="Tested">
 </p>
 
-<p align="center"><b>11 Claude skills that test a business idea before you spend money: what people already pay for, an honest review, simulated buyers, the price, the numbers, the offer, the brand and a dated launch plan.</b></p>
+<p align="center"><b>9 Claude skills that test a business idea before you spend money: what people already pay for, a panel of sceptics and simulated buyers, the price, the numbers, the offer, the brand and a dated launch plan.</b></p>
 
 <br>
 
@@ -56,15 +56,13 @@ Then type **`/biz`** once: what you sell, to whom, your price, currency and coun
 | | Skill | What it does |
 |---|---|---|
 | **Find** | `/biz-market` | Problems buyers already pay to solve, ranked by what they spend, plus a competitor map with sources. |
-| | `/biz-review` | A simulated review panel scores the idea, names the biggest risk and the change that fixes it. |
-| | `/biz-buyers` | Simulated buyers react to your pitch: who would buy, what they object to, what price feels right. |
+| | `/biz-panel` | A simulated panel: sceptics score the idea and name the fix, then buyers react, object and name a fair price. |
 | **Shape** | `/biz-pricing` | Three prices from what buyers spend today, checked against competitors and your margin. |
 | | `/biz-numbers` | Profit per sale, break-even, cash needed and a month-by-month view. |
-| | `/biz-offer` | What they get, the price, the timeline and the way out, checked for honesty. |
+| | `/biz-offer` | What they get, the price, the timeline and refund terms, checked for honesty. |
 | **Build** | `/biz-brand` | Name ideas with the domain and trademark checks to run, your promise, voice and colours. |
-| | `/biz-ops` | How the business runs on day one: tools, costs, routines and what to check with an accountant. |
 | | `/biz-demo` | A clickable demo page with sample data, to show the idea before it exists. |
-| **Launch** | `/biz-launch` | A dated plan that starts with a cheap real-money test, exported to your calendar. |
+| **Launch** | `/biz-launch` | Day-one operations (tools, costs, routines, what to check with an accountant), then a dated launch that starts with a real-money test. |
 | | `/biz-plan` | Everything compiled into one business plan (Markdown, web page and PDF). |
 | **Home** | `/biz` | Your profile, today's sales to-do list, and which skill to use next. |
 
@@ -83,12 +81,13 @@ Then type **`/biz`** once: what you sell, to whom, your price, currency and coun
 - **No payments created for you.** The crew writes prices and terms; you create invoices or payment links yourself.
 - **Contracts are drafts**, stamped "not legal advice"; have a qualified lawyer review before signing.
 - **Cold emails follow anti-spam basics:** public business information only, your real name and address, an easy opt-out, no tricks. Every cold email passes a check before you see it. Local rules differ, so check yours.
+- **Raising money stays private.** Investor outreach is one to one, never a public offer of shares; rules differ by country, so talk to a lawyer before you take money. Term sheet help is maths and plain English, not legal advice.
 - **Simulations are labelled.** Simulated buyers and review panels are rehearsals, never proof. Only real buyers paying real money count.
 - **Honest numbers.** No invented customers, results or market figures. Estimates show their working.
 
 ## 🤝 Better together
 
-Pair it with **[Business Crew Sell](https://github.com/Dhawansumit/business-crew-sell)**, or install everything from the
+Pair it with **[Business Crew Sell](https://github.com/Dhawansumit/business-crew-sell)** or **[Business Crew Fund](https://github.com/Dhawansumit/business-crew-fund)**, or install everything from the
 **[Business Crew hub](https://github.com/Dhawansumit/business-crew)**: one profile, shared by every skill.
 
 ## 🖥️ Where it works
